@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDo App</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f4f6f9;
+  color: #333333;
+  
+  display: flex;
+  justify-content: center;  /* Centers horizontally */
+  align-items: center;      /* Centers vertically */
+  min-height: 100vh;        /* Takes full height of the viewport */
+  
+  box-sizing: border-box;
+  padding: 20px;            /* Keeps it safe on mobile screens */
+}
+
+    .app-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 550px;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    #main_heading {
+      font-size: 28px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 25px;
+      color: #1a1a1a;
+      letter-spacing: -0.5px;
+    }
+
+    .gridContainer {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 0.8fr;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    input[type="text"],
+    input[type="date"] {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 12px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background-color: #f8fafc;
+      color: #334155;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    input[type="text"]::placeholder {
+      color: #94a3b8;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus {
+      border-color: #4f46e5;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    .addbutton {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      background-color: #4f46e5;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .addbutton:hover {
+      background-color: #4338ca;
+    }
+
+    .addbutton:active {
+      transform: scale(0.98);
+    }
+
+    .todoContainer {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 0.8fr;
+      gap: 12px;
+      align-items: center;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 20px;
+    }
+
+    .todoContainer > span {
+      font-size: 15px;
+      color: #334155;
+      padding: 8px 0;
+      word-break: break-word;
+    }
+
+    .todoContainer > span:nth-child(3n+1) {
+      font-weight: 500;
+      color: #1e293b;
+      position: relative;
+      padding-left: 15px;
+    }
+
+    .todoContainer > span:nth-child(3n+1)::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      background-color: #818cf8;
+      border-radius: 50%;
+    }
+
+    .todoContainer > span:nth-child(3n+2) {
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .deletebutton {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      background-color: #ef4444;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      text-align: center;
+    }
+
+    .deletebutton:hover {
+      background-color: #dc2626;
+    }
+
+    @media (max-width: 480px) {
+      .gridContainer, .todoContainer {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .addbutton, .deletebutton {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-card">
+    <h1 id="main_heading">Tasks</h1>
+
+    <div class="gridContainer">
+      <input id="todo_input" type="text" placeholder="What needs to be done?">
+      <input id="todo_Date" type="date">
+      <button class="addbutton" onclick="addTodo();">Add</button>
+    </div>
+    
+    <div class="todoContainer"></div>
+  </div>
+
+  <script src="ToDo.js"></script>
+</body>
+</html>
